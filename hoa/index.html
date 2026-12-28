@@ -97,7 +97,7 @@
       .btn:disabled { opacity: 0.6; cursor: default; }
       .cta-row { margin-top: 28px; }
 
-      /* Demo video: one element and one size in every design, so the test stays comparable. */
+      /* Demo video: one element and one size in every design. Design C shows its own video. */
       .demo { width: min(452px, calc(100vw - 64px)); max-width: 100%; margin-top: 28px; }
       .demo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
 
@@ -312,8 +312,8 @@
         </div>
         <div class="demo" id="demo">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/4AG16osuRD0"
-            title="Demo video, 45 seconds, no sound"
+            src="https://www.youtube-nocookie.com/embed/kP1HAx7GAPg"
+            title="Demo video, 91 seconds, no sound"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
@@ -507,7 +507,13 @@
         if (design === 'c') {
           document.body.classList.add('design-c');
           document.getElementById('layout-c').hidden = false;
-          document.getElementById('c-demo-slot').appendChild(document.getElementById('demo'));
+          // Change the video while the player is detached, so it adds no history entry.
+          var demo = document.getElementById('demo');
+          demo.remove();
+          var player = demo.querySelector('iframe');
+          player.src = 'https://www.youtube-nocookie.com/embed/4AG16osuRD0';
+          player.title = 'Demo video, 45 seconds, no sound';
+          document.getElementById('c-demo-slot').appendChild(demo);
           var slot = document.getElementById('c-signup-slot');
           slot.appendChild(document.getElementById('signup-form'));
           slot.appendChild(document.getElementById('signup-thanks'));
